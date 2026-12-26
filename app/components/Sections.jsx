@@ -7,10 +7,7 @@ const faqs = [
     'Quais formatos posso importar?',
     'Você pode importar arquivos CSV e JSON — como listas e extrações de empresas do Google Maps — e organizar facilmente as colunas durante a importação.',
   ],
-  [
-    'De onde eu pego os leads para importar?',
-    'Você pode usar planilhas que já possui, exportar contatos do seu CRM atual ou utilizar extensões e ferramentas de coleta de dados públicos do Google Maps (como Instant Data Scraper ou semelhantes) para gerar um arquivo CSV e subir aqui em segundos.',
-  ],
+  
   [
     'Preciso saber mexer em CRM para usar?',
     'Não. O Prospecta foi criado justamente para substituir planilhas bagunçadas sem a complexidade de um CRM tradicional. Você importa sua lista, filtra os melhores leads e gera a mensagem para o WhatsApp em poucos cliques.',
@@ -26,6 +23,10 @@ const faqs = [
   [
     'Como meus dados são protegidos?',
     'Suas listas de leads e mensagens pertencem exclusivamente à sua conta, com autenticação segura, controle de acesso individual e conformidade com a Política de Privacidade.',
+  ],
+  [
+    'De onde eu pego os leads para importar?',
+    'Você pode usar planilhas que já possui, exportar contatos do seu CRM atual ou utilizar extensões e ferramentas de coleta de dados públicos do Google Maps (como Instant Data Scraper ou semelhantes) para gerar um arquivo CSV e subir aqui em segundos.',
   ],
 ]
 
