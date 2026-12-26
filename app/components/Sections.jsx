@@ -8,15 +8,19 @@ const faqs = [
     'Você pode importar arquivos CSV e JSON — como listas e extrações de empresas do Google Maps — e organizar facilmente as colunas durante a importação.',
   ],
   [
+    'De onde eu pego os leads para importar?',
+    'Você pode usar planilhas que já possui, exportar contatos do seu CRM atual ou utilizar extensões e ferramentas de coleta de dados públicos do Google Maps (como Instant Data Scraper ou semelhantes) para gerar um arquivo CSV e subir aqui em segundos.',
+  ],
+  [
     'Preciso saber mexer em CRM para usar?',
-    'Não. O Lidaro foi criado justamente para substituir planilhas bagunçadas sem a complexidade de um CRM tradicional. Você importa sua lista, filtra os melhores leads e gera a mensagem para o WhatsApp em poucos cliques.',
+    'Não. O Prospecta foi criado justamente para substituir planilhas bagunçadas sem a complexidade de um CRM tradicional. Você importa sua lista, filtra os melhores leads e gera a mensagem para o WhatsApp em poucos cliques.',
   ],
   [
     'Funciona no celular?',
     'Sim. A interface é responsiva e funciona diretamente no navegador de celulares, tablets e computadores — ideal para continuar suas abordagens no WhatsApp de onde estiver.',
   ],
   [
-    'O Lidaro é realmente gratuito?',
+    'O Prospecta é realmente gratuito?',
     'Sim. Durante esta fase de acesso antecipado, todos os recursos estão liberados gratuitamente e sem necessidade de cartão de crédito para você testar na sua rotina.',
   ],
   [
@@ -24,6 +28,7 @@ const faqs = [
     'Suas listas de leads e mensagens pertencem exclusivamente à sua conta, com autenticação segura, controle de acesso individual e conformidade com a Política de Privacidade.',
   ],
 ]
+
 
 export default function Sections({ onAuth }) {
   const [openFaq, setOpenFaq] = useState(-1)
