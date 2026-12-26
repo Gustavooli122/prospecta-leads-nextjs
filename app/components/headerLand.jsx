@@ -21,7 +21,7 @@ export default function HeaderLand() {
           </span>
 
           <b className="text-xl tracking-tight">
-            Prospecta<span className="text-indigo-600">.</span>
+            Lidaro<span className="text-indigo-600">.</span>
           </b>
         </a>
 
@@ -36,7 +36,7 @@ export default function HeaderLand() {
           </a>
 
           <a className="text-sm text-slate-600 hover:text-indigo-600" href="#planos">
-            Planos
+            Acesso Grátis
           </a>
 
           <a className="text-sm text-slate-600 hover:text-indigo-600" href="#faq">

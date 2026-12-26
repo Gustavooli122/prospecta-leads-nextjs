@@ -49,7 +49,7 @@ export default function LeadsView({ leads, templates, activeTemplateId, setActiv
   return <>
     <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
       <div><h2 className="text-sm font-bold text-slate-800">Lista de prospecção</h2><p className="mt-1 text-[11px] text-slate-400">Filtre oportunidades, priorize empresas e acompanhe cada abordagem.</p></div>
-      <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2 sm:flex"><button type="button" onClick={onExample} className="dash-btn dash-btn-secondary"><WandSparkles size={15}/> Dados de exemplo</button><button type="button" onClick={onImport} className="dash-btn dash-btn-primary"><FileUp size={15}/> Importar JSON</button></div>
+      <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2 sm:flex"><button type="button" onClick={onExample} className="dash-btn dash-btn-secondary"><WandSparkles size={15}/> Dados de exemplo</button><button type="button" onClick={onImport} className="dash-btn dash-btn-primary"><FileUp size={15}/> Importar</button></div>
     </div>
 
     <div className="mb-4 rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">

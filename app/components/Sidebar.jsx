@@ -24,7 +24,7 @@ export default function Sidebar({ view, setView, collapsed, setCollapsed, mobile
     <aside className={`dash-sidebar ${collapsed ? 'is-collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
       <div className="flex h-[72px] items-center gap-3 border-b border-slate-100 px-5">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-md shadow-indigo-200"><Target size={20}/></div>
-        <div className="brand-copy min-w-0"><div className="text-[17px] font-extrabold leading-tight tracking-tight text-slate-900">Prospecta</div><div className="text-[10px] font-medium tracking-wide text-slate-400">PAINEL DE PROSPECÇÃO</div></div>
+        <div className="brand-copy min-w-0"><div className="text-[17px] font-extrabold leading-tight tracking-tight text-slate-900">Lidaro</div><div className="text-[10px] font-medium tracking-wide text-slate-400">PAINEL DE PROSPECÇÃO</div></div>
       </div>
 
       <div className="px-3 pb-2 pt-5">
@@ -57,7 +57,7 @@ export default function Sidebar({ view, setView, collapsed, setCollapsed, mobile
         <p className="sidebar-footer-copy mt-1.5 text-[10px] leading-relaxed text-slate-400">Seus dados ficam neste navegador enquanto o MVP não estiver conectado a um banco.</p>
       </div>
       <div className="flex h-14 items-center justify-between border-t border-slate-100 px-4">
-        <div className="flex min-w-0 items-center gap-2"><div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[10px] font-bold text-indigo-700">G</div><div className="sidebar-footer-copy min-w-0"><div className="text-[11px] font-semibold text-slate-700">Meu Prospecta</div><div className="text-[10px] text-slate-400">Plano de validação</div></div></div>
+        <div className="flex min-w-0 items-center gap-2"><div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[10px] font-bold text-indigo-700">G</div><div className="sidebar-footer-copy min-w-0"><div className="text-[11px] font-semibold text-slate-700">Meu Lidaro</div><div className="text-[10px] text-slate-400">Plano de validação</div></div></div>
         <button type="button" onClick={() => { if (window.innerWidth < 1024) setMobileOpen(false); else setCollapsed((value) => !value) }} className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100" title="Recolher menu"><PanelLeftClose size={17}/></button>
       </div>
     </aside>
