@@ -5,7 +5,7 @@ import { ChevronDown } from 'lucide-react'
 const faqs = [
   [
     'Quais formatos posso importar?',
-    'Você pode importar arquivos CSV e JSON — como listas e extrações de empresas do Google Maps — e organizar facilmente as colunas durante a importação.',
+    'Você pode importar arquivos CSV, JSON e XLSX(excel) — como listas e extrações de empresas do Google Maps — e organizar facilmente as colunas durante a importação.',
   ],
   
   [

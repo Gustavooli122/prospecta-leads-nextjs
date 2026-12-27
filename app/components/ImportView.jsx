@@ -10,7 +10,7 @@ import {
   Phone, FilterX, Check, AlertCircle, Building2,
 } from 'lucide-react'
 
-
+import * as XLSX from 'xlsx'
 
 import Badge from './Badge'
 
@@ -19,32 +19,84 @@ export default function ImportView({ onImportData, onExample, toast }) {
   const [jsonText, setJsonText] = useState('')
   const [fileName, setFileName] = useState('')
   const [isDragging, setIsDragging] = useState(false)
-  const fileInputRef = useCallback((node) => { if (node) node.setAttribute('aria-label', 'Selecionar arquivo CSV ou JSON') }, [])
+  const fileInputRef = useCallback((node) => { if (node) node.setAttribute('aria-label', 'Selecionar arquivo CSV, JSON ou XLSX(excel)') }, [])
 
-  async function readFile(file) {
-    if (!file) return
-    const isJson = file.name.toLowerCase().endsWith('.json') || file.type === 'application/json'
-    const isCsv = file.name.toLowerCase().endsWith('.csv') || file.type === 'text/csv'
-    if (!isJson && !isCsv) {
-      toast('Selecione um arquivo .json ou .csv.', 'error')
-      return
-    }
-    try {
-      setJsonText(await file.text())
-      setFileName(file.name)
-      if (!listName.trim()) setListName(file.name.replace(/\.(json|csv)$/i, '').replace(/[_-]+/g, ' '))
-    } catch {
-      toast('Não foi possível ler o arquivo.', 'error')
-    }
+  
+async function readFile(file) {
+  if (!file) return
+
+  const extensao = file.name.split('.').pop().toLowerCase()
+
+  const isJson = extensao === 'json'
+  const isCsv = extensao === 'csv'
+  const isXlsx = extensao === 'xlsx'
+
+  if (!isJson && !isCsv && !isXlsx) {
+    toast('Selecione um arquivo .json, .csv ou .xlsx.', 'error')
+    return
   }
+
+  try {
+    let conteudo
+
+    if (isXlsx) {
+      // Lê o arquivo Excel como dados binários
+      const dados = await file.arrayBuffer()
+
+      // Interpreta o arquivo
+      const workbook = XLSX.read(dados)
+
+      // Seleciona a primeira planilha
+      const nomePlanilha = workbook.SheetNames[0]
+
+      if (!nomePlanilha) {
+        toast('O arquivo Excel não possui planilhas.', 'error')
+        return
+      }
+
+      const planilha = workbook.Sheets[nomePlanilha]
+
+      // Converte a planilha para objetos JavaScript
+      const leads = XLSX.utils.sheet_to_json(planilha, {
+        defval: ''
+      })
+
+      if (leads.length === 0) {
+        toast('A planilha não possui leads para importar.', 'error')
+        return
+      }
+
+      // Transforma os objetos em JSON
+      conteudo = JSON.stringify(leads, null, 2)
+
+    } else {
+      // Mantém a leitura original de JSON e CSV
+      conteudo = await file.text()
+    }
+
+    setJsonText(conteudo)
+    setFileName(file.name)
+
+    if (!listName.trim()) {
+      setListName(
+        file.name.replace(/\.(json|csv|xlsx)$/i, '').replace(/[_-]+/g, ' ')
+      )
+    }
+
+  } catch (erro) {
+    console.error('Erro ao ler arquivo:', erro)
+    toast('Não foi possível ler o arquivo.', 'error')
+  }
+}
+
 
   return <div className="grid grid-cols-1 gap-4 xl:grid-cols-5">
     <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm md:p-5 xl:col-span-3">
-      <div className="mb-5 flex items-start gap-3"><div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><FileJson size={20}/></div><div><h2 className="text-sm font-bold">Importar arquivo CSV ou JSON</h2><p className="mt-1 text-[11px] text-slate-400">Compatível com exports do Apify e estruturas comuns de Google Maps.</p></div></div>
+      <div className="mb-5 flex items-start gap-3"><div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><FileJson size={20}/></div><div><h2 className="text-sm font-bold">Importar arquivo CSV, JSON ou XLSX(excel)</h2><p className="mt-1 text-[11px] text-slate-400">Compatível com exports do Apify e estruturas comuns de Google Maps.</p></div></div>
       <label className="mb-1.5 block text-[11px] font-semibold text-slate-600" htmlFor="prospecta-list-name">Nome desta lista / nicho</label><input id="prospecta-list-name" className="dash-field mb-4" placeholder="Ex.: Dentistas MS, Clínicas de estética..." value={listName} onChange={(event) => setListName(event.target.value)}/>
-      <input ref={fileInputRef} id="prospecta-json-file" type="file" accept=".json,.csv,application/json,text/csv" className="hidden" onChange={(event) => readFile(event.target.files?.[0])}/>
+      <input ref={fileInputRef} id="prospecta-json-file" type="file" accept=".json,.csv,.xlsx,application/json,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" className="hidden" onChange={(event) => readFile(event.target.files?.[0])}/>
       <button type="button" onClick={() => document.getElementById('prospecta-json-file')?.click()} onDragOver={(event) => { event.preventDefault(); setIsDragging(true) }} onDragLeave={() => setIsDragging(false)} onDrop={(event) => { event.preventDefault(); setIsDragging(false); readFile(event.dataTransfer.files?.[0]) }} className={`dash-dropzone w-full rounded-xl p-6 text-center md:p-8 ${isDragging ? 'dragover' : ''}`}>
-        <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><UploadCloud size={21}/></span><span className="mt-3 block text-xs font-bold text-slate-700">Arraste seu arquivo CSV ou JSON até aqui</span><span className="mt-1 block text-[10px] text-slate-400">ou clique para selecionar no computador</span><span className="mt-3 block text-[10px] font-semibold text-indigo-600">{fileName}</span>
+        <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><UploadCloud size={21}/></span><span className="mt-3 block text-xs font-bold text-slate-700">Arraste seu arquivo CSV, JSON ou XLSX(excel) até aqui</span><span className="mt-1 block text-[10px] text-slate-400">ou clique para selecionar no computador</span><span className="mt-3 block text-[10px] font-semibold text-indigo-600">{fileName}</span>
       </button>
       <div className="my-4 flex items-center gap-3"><div className="h-px flex-1 bg-slate-100"/><span className="text-[9px] font-semibold uppercase tracking-wider text-slate-400">ou cole um CSV / JSON</span><div className="h-px flex-1 bg-slate-100"/></div>
       <textarea className="dash-field min-h-[150px] font-mono text-[11px] leading-relaxed" placeholder={'Cole aqui um JSON ou um CSV com cabeçalhos na primeira linha. Ex.: title,categoryName,phone\nEmpresa Exemplo,Dentista,67999999999'} value={jsonText} onChange={(event) => setJsonText(event.target.value)}/>
