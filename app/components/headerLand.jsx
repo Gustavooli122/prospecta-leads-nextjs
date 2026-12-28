@@ -16,9 +16,7 @@ export default function HeaderLand() {
 
         {/* Logo */}
         <a href="#inicio" className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-lg font-bold text-white">
-            ⌕
-          </span>
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-md shadow-indigo-200"><Target size={20}/></div>
 
           <b className="text-xl tracking-tight">
             Lidaro<span className="text-indigo-600">.</span>

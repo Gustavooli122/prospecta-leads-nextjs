@@ -16,7 +16,7 @@ import ScriptsView from '../components/ScriptsView'
 import ImportView from '../components/ImportView'
 import LeadDrawer from '../components/LeadDrawer'
 import TemplateModal from '../components/TemplateModal'
-
+import { useSearchParams } from 'next/navigation'
 const VIEW_META = {
   leads: { title: 'Dashboard de prospecção', breadcrumb: 'Leads' },
   kanban: { title: 'Funil de vendas', breadcrumb: 'Funil Kanban' },
@@ -26,7 +26,10 @@ const VIEW_META = {
 
 const EMPTY_FILTERS = { search: '', category: '', location: '', minRating: '', presence: '', status: '' }
 
+
 export default function DashboardPage() {
+  const searchParams = useSearchParams()
+
   const [db, setDb] = useState(null)
   const [view, setView] = useState('leads')
   const [filters, setFilters] = useState({ ...EMPTY_FILTERS })
@@ -37,7 +40,7 @@ export default function DashboardPage() {
   const [isTemplateModalOpen, setIsTemplateModalOpen] = useState(false)
   const [toastState, setToastState] = useState(null)
   const [ready, setReady] = useState(false)
-
+  const isGuest = searchParams.get('mode') === 'guest'
   const notify = useCallback((message, type = 'success') => setToastState({ message, type, key: Date.now() }), [])
   const workspace = db?.workspaces.find((item) => item.id === db.activeWorkspaceId) || null
   const leads = db ? db.leads.filter((lead) => lead.listId === workspace?.id) : []
@@ -214,7 +217,9 @@ export default function DashboardPage() {
     <main className="min-h-screen min-w-0 flex-1">
       <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur md:px-8">
         <div className="flex min-w-0 items-center gap-3"><button type="button" onClick={() => setMobileOpen(true)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden"><Menu size={19}/></button><div className="min-w-0"><div className="mb-0.5 flex items-center gap-2 text-[10px] font-medium text-slate-400"><span>Lidaro</span><ChevronRight size={12}/><span>{activeMeta.breadcrumb}</span></div><h1 className="truncate text-lg font-bold leading-tight tracking-tight text-slate-900 md:text-xl">{activeMeta.title}</h1></div></div>
-        <div className="flex items-center gap-2"><span className="hidden items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700 sm:inline-flex"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500"/> MVP local</span><button type="button" onClick={() => changeView('import')} className="dash-btn dash-btn-primary"><Plus size={18}/><span className="hidden sm:inline">Nova lista</span><span className="hidden">Importar</span></button></div>
+        <div className="flex items-center gap-2"><span className="hidden items-center gap-1.5 rounded-full border border-gray-100  px-2.5 py-1 text-[10px] font-semibold text-gray-800 sm:inline-flex"><span className="h-1.5 w-1.5 rounded-full bg-orange-500"/>{isGuest && ( "Você está no Modo Convidado. Os dados ficam salvos apenas neste navegador."
+)}
+</span><button type="button" onClick={() => changeView('import')} className="dash-btn dash-btn-primary"><Plus size={18}/><span className="hidden sm:inline">Nova lista</span><span className="hidden">Importar</span></button></div>
       </header>
       <div className="main-pad mx-auto max-w-[1600px] px-4 py-6 md:px-8"><StatsCards leads={leads} workspaceName={workspace?.name}/>
         {view === 'leads' && <LeadsView leads={leads} templates={templates} activeTemplateId={db.activeTemplateId} setActiveTemplateId={setActiveTemplate} filters={filters} setFilters={setFilters} onImport={() => changeView('import')} onExample={loadExampleData} onExport={exportCsv} onOpenLead={(lead) => setSelectedLeadId(lead.id)} onStatusChange={changeLeadStatus}/>}
