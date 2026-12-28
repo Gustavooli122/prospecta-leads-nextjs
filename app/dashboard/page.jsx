@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import { Suspense } from 'react'
 import Papa from 'papaparse'
 import { Menu, ChevronRight, Plus, Check, AlertCircle} from 'lucide-react'
 import {
@@ -27,7 +28,7 @@ const VIEW_META = {
 const EMPTY_FILTERS = { search: '', category: '', location: '', minRating: '', presence: '', status: '' }
 
 
-export default function DashboardPage() {
+function DashboardContent() {
   const searchParams = useSearchParams()
 
   const [db, setDb] = useState(null)
@@ -232,4 +233,15 @@ export default function DashboardPage() {
     {isTemplateModalOpen && <TemplateModal template={editingTemplate} onClose={() => { setIsTemplateModalOpen(false); setEditingTemplate(null) }} onSave={saveTemplate}/>}
     {toastState && <div role="status" className={`fixed bottom-6 left-1/2 z-[90] max-w-[calc(100%-28px)] -translate-x-1/2 rounded-xl px-4 py-3 text-xs font-semibold text-white shadow-xl ${toastState.type === 'error' ? 'bg-rose-600' : 'bg-slate-900'}`}>{toastState.type === 'error' ? <AlertCircle size={14} className="mr-2 inline"/> : <Check size={14} className="mr-2 inline"/>}{toastState.message}</div>}
   </div>
+}
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500">
+        Carregando painel...
+      </div>
+    }>
+      <DashboardContent />
+    </Suspense>
+  )
 }
