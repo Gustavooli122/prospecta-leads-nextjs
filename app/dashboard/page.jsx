@@ -9,6 +9,14 @@ import {
   normalizeLead, extractLeadArray,
   makeInitialDatabase, normalizeDatabase,
 } from '../lib/prospecta'
+import { supabase } from '../../lib/supabase'
+
+import {
+  getWorkspaces,
+  createWorkspace,
+  getLeads,
+  getTemplates,
+} from '../../lib/database'
 import Sidebar from '../components/Sidebar'
 import StatsCards from '../components/StatsCards'
 import LeadsView from '../components/LeadsView'
@@ -50,24 +58,98 @@ function DashboardContent() {
   const activeMeta = VIEW_META[view] || VIEW_META.leads
 
   useEffect(() => {
+  async function loadDashboard() {
     try {
-      const stored = localStorage.getItem(STORAGE_KEY)
-      const next = normalizeDatabase(stored ? JSON.parse(stored) : makeInitialDatabase())
+      // MODO VISITANTE: carrega os dados do navegador
+      if (isGuest) {
+        const stored = localStorage.getItem(STORAGE_KEY)
+
+        const next = normalizeDatabase(
+          stored ? JSON.parse(stored) : makeInitialDatabase()
+        )
+
+        setDb(next)
+        return
+      }
+
+      // MODO AUTENTICADO: verifica o usuário no Supabase
+      const { data: { user }, error: authError } =
+        await supabase.auth.getUser()
+
+      if (authError) throw authError
+
+      if (!user) {
+        window.location.replace('/login')
+        return
+      }
+
+      // Busca as listas do usuário
+      let workspaces = await getWorkspaces(user.id)
+
+      // Se não houver nenhuma lista, cria a primeira
+      if (workspaces.length === 0) {
+        const newWorkspace = await createWorkspace(
+          'Minha prospecção',
+          user.id
+        )
+
+        workspaces = [newWorkspace]
+      }
+
+      // Busca os leads de todas as listas
+      const leadsByWorkspace = await Promise.all(
+        workspaces.map((item) => getLeads(item.id))
+      )
+
+      const leads = leadsByWorkspace.flat()
+
+      // Busca os scripts do usuário
+      const messageTemplates = await getTemplates(user.id)
+
+      // Monta a estrutura esperada pelo Dashboard
+      const next = normalizeDatabase({
+        workspaces,
+        leads,
+        messageTemplates,
+        activeWorkspaceId: workspaces[0]?.id || null,
+        activeTemplateId: messageTemplates[0]?.id || null,
+        version: 1,
+      })
+
       setDb(next)
+
     } catch (error) {
-      console.error('Não foi possível carregar os dados locais do Prospecta:', error)
-      setDb(makeInitialDatabase())
-      notify('Não foi possível ler os dados anteriores. Uma base nova foi iniciada.', 'error')
+      console.error('Erro ao carregar o Dashboard:', error)
+
+      notify(
+        'Não foi possível carregar seus dados. Tente atualizar a página.',
+        'error'
+      )
+
+      if (isGuest) {
+        setDb(makeInitialDatabase())
+      }
     } finally {
       setReady(true)
     }
-  }, [notify])
+  }
 
-  useEffect(() => {
-    if (!ready || !db) return
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)) }
-    catch (error) { console.error(error); notify('O armazenamento do navegador está cheio ou indisponível.', 'error') }
-  }, [db, ready, notify])
+  loadDashboard()
+}, [isGuest, notify])
+ useEffect(() => {
+  // Apenas visitantes salvam os dados no localStorage
+  if (!isGuest || !ready || !db) return
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db))
+  } catch (error) {
+    console.error(error)
+    notify(
+      'O armazenamento do navegador está cheio ou indisponível.',
+      'error'
+    )
+  }
+}, [db, ready, notify, isGuest])
 
   useEffect(() => {
     if (!toastState) return
