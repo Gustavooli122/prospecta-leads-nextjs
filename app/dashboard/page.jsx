@@ -293,7 +293,7 @@ function DashboardContent() {
     notify('Script excluído.')
   }
 
-  if (!ready || !db) return <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500">Carregando painel do Prospecta...</div>
+  if (!ready || !db) return <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500">Carregando painel do Lidaro...</div>
 
   return <div className="dash-app flex min-h-screen bg-slate-50 text-slate-800 antialiased">
     <Sidebar view={view} setView={changeView} collapsed={collapsed} setCollapsed={setCollapsed} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} workspace={workspace} leadsCount={leads.length} workspaces={db.workspaces} onSwitchWorkspace={switchWorkspace} onDeleteWorkspace={deleteCurrentWorkspace}/>
