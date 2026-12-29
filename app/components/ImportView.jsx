@@ -19,8 +19,22 @@ export default function ImportView({ onImportData, onExample, toast }) {
   const [jsonText, setJsonText] = useState('')
   const [fileName, setFileName] = useState('')
   const [isDragging, setIsDragging] = useState(false)
+  const [isImporting, setIsImporting] = useState(false)
   const fileInputRef = useCallback((node) => { if (node) node.setAttribute('aria-label', 'Selecionar arquivo CSV, JSON ou XLSX(excel)') }, [])
+async function handleImport() {
+  if (isImporting) return
 
+  setIsImporting(true)
+
+  try {
+    await onImportData(jsonText, listName)
+  } catch (error) {
+    console.error('Erro na importação:', error)
+    toast('Ocorreu um erro durante a importação.', 'error')
+  } finally {
+    setIsImporting(false)
+  }
+}
   
 async function readFile(file) {
   if (!file) return
@@ -100,12 +114,20 @@ async function readFile(file) {
       </button>
       <div className="my-4 flex items-center gap-3"><div className="h-px flex-1 bg-slate-100"/><span className="text-[9px] font-semibold uppercase tracking-wider text-slate-400">ou cole um CSV / JSON</span><div className="h-px flex-1 bg-slate-100"/></div>
       <textarea className="dash-field min-h-[150px] font-mono text-[11px] leading-relaxed" placeholder={'Cole aqui um JSON ou um CSV com cabeçalhos na primeira linha. Ex.: title,categoryName,phone\nEmpresa Exemplo,Dentista,67999999999'} value={jsonText} onChange={(event) => setJsonText(event.target.value)}/>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2"><p className="text-[10px] text-slate-400">A importação cria uma nova lista e não apaga as anteriores.</p><button type="button" onClick={() => onImportData(jsonText, listName)} className="dash-btn dash-btn-primary"><Download size={15}/> Importar leads</button></div>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2"><p className="text-[10px] text-slate-400">A importação cria uma nova lista e não apaga as anteriores.</p><button
+  type="button"
+  onClick={handleImport}
+  disabled={isImporting}
+  className="dash-btn dash-btn-primary disabled:opacity-50"
+>
+  <Download size={15}/>
+  {isImporting ? 'Salvando leads...' : 'Importar leads'}
+</button></div>
     </section>
     <aside className="content-start grid grid-cols-1 gap-3 sm:grid-cols-2 xl:col-span-2 xl:grid-cols-1">
       <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><div className="flex items-center gap-2"><Sparkles size={16} className="text-amber-500"/><h3 className="text-xs font-bold">Experimente agora</h3></div><p className="mt-2 text-[11px] leading-relaxed text-slate-500">Ainda não tem um JSON pronto? Carregue oito empresas fictícias de Campo Grande para testar filtros, score, Kanban e detalhes.</p><button type="button" onClick={onExample} className="dash-btn dash-btn-secondary mt-3 w-full"><WandSparkles size={15}/> Carregar dados de exemplo</button></div>
       <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><div className="flex items-center gap-2"><Braces size={16} className="text-indigo-500"/><h3 className="text-xs font-bold">Campos reconhecidos</h3></div><div className="mt-3 flex flex-wrap gap-1.5">{['title / name', 'categoryName', 'totalScore', 'reviewsCount', 'phone', 'phoneUnformatted', 'website', 'address', 'neighborhood', 'city / state', 'openingHours', 'claimThisBusiness', 'imagesCount'].map((value) => <Badge key={value}>{value}</Badge>)}</div><p className="mt-3 text-[10px] leading-relaxed text-slate-400">Os nomes mais comuns são normalizados automaticamente. Campos ausentes ficam como “não informado”, sem interromper a importação.</p></div>
-      <div className="rounded-xl border border-amber-100 bg-amber-50 p-4"><div className="flex items-start gap-2"><ShieldCheck size={16} className="mt-0.5 text-amber-700"/><div><p className="text-[11px] font-bold text-amber-900">Privacidade do MVP</p><p className="mt-1 text-[10px] leading-relaxed text-amber-800/80">Os dados são armazenados apenas no localStorage deste navegador. Evite usar dados sensíveis até integrar autenticação e banco de dados com controle de acesso.</p></div></div></div>
+      <div className="rounded-xl border border-amber-100 bg-amber-50 p-4"><div className="flex items-start gap-2"><ShieldCheck size={16} className="mt-0.5 text-amber-700"/><div><p className="text-[11px] font-bold text-amber-900">Privacidade do MVP</p><p className="mt-1 text-[10px] leading-relaxed text-amber-800/80">Seus dados são armazenados na sua conta, com controle de acesso. No modo visitante, ficam salvos apenas neste navegador..</p></div></div></div>
     </aside>
   </div>
 }
