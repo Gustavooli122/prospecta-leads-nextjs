@@ -15,7 +15,11 @@ import {
   createWorkspace,
   getLeads,
   getTemplates,
-  saveLeads
+  saveLeads,
+  updateLead,
+  saveTemplate as saveTemplateToDatabase,
+  deleteTemplate as deleteTemplateFromDatabase,
+  deleteWorkspace as deleteWorkspaceFromDatabase
 } from '../../lib/database'
 import Sidebar from '../components/Sidebar'
 import StatsCards from '../components/StatsCards'
@@ -215,31 +219,52 @@ function DashboardContent() {
     setDb((current) => current ? updater(current) : current)
   }
 
-  function changeLeadStatus(id, status) {
-    if (!STATUS.some((item) => item.id === status)) return
+  async function changeLeadStatus(id, status) {
+  if (!STATUS.some((item) => item.id === status)) return
 
-    const now = new Date().toISOString()
+  const now = new Date().toISOString()
 
-    updateDatabase((current) => ({
-      ...current,
-      leads: current.leads.map((lead) =>
-        lead.id !== id
-          ? lead
-          : {
-              ...lead,
-              status,
-              updatedAt: now,
-              history: lead.status === status
-                ? (lead.history || [])
-                : [{ status, at: now }, ...(lead.history || [])]
-            }
-      )
-    }))
+  const lead = db?.leads.find((item) => item.id === id)
+  if (!lead) return
 
-    notify(
-      `Status atualizado: ${STATUS.find((item) => item.id === status)?.label || status}.`
-    )
+  const history = lead.status === status
+    ? (lead.history || [])
+    : [{ status, at: now }, ...(lead.history || [])]
+
+  const updatedLead = {
+    status,
+    updatedAt: now,
+    history
   }
+
+  // Atualiza a interface imediatamente
+  updateDatabase((current) => ({
+    ...current,
+    leads: current.leads.map((item) =>
+      item.id !== id
+        ? item
+        : { ...item, ...updatedLead }
+    )
+  }))
+
+  // Se estiver logado, salva também no Supabase
+  if (userId) {
+    try {
+      await updateLead(id, {
+        status,
+        history
+      })
+    } catch (error) {
+      console.error('Erro ao salvar status:', error)
+      notify('Não foi possível salvar o status no banco.')
+      return
+    }
+  }
+
+  notify(
+    `Status atualizado: ${STATUS.find((item) => item.id === status)?.label || status}.`
+  )
+}
 
   function saveLeadNote(id, note) {
     updateDatabase((current) => ({
@@ -264,13 +289,20 @@ function DashboardContent() {
     setFilters({ ...EMPTY_FILTERS })
   }
 
-  function deleteCurrentWorkspace() {
-    if (!workspace) return
+  async function deleteCurrentWorkspace() {
+  if (!workspace) return
 
-    if (!window.confirm(
-      `Excluir a lista “${workspace.name}” e todos os seus leads? Essa ação não pode ser desfeita.`
-    )) return
+  if (!window.confirm(
+    `Excluir a lista “${workspace.name}” e todos os seus leads? Essa ação não pode ser desfeita.`
+  )) return
 
+  try {
+    // Exclui do Supabase quando estiver logado
+    if (userId) {
+      await deleteWorkspaceFromDatabase(workspace.id, userId)
+    }
+
+    // Atualiza a interface
     updateDatabase((current) => {
       const workspaces = current.workspaces.filter(
         (item) => item.id !== workspace.id
@@ -288,8 +320,11 @@ function DashboardContent() {
 
     setSelectedLeadId(null)
     notify('Lista excluída.')
+  } catch (error) {
+    console.error('Erro ao excluir lista:', error)
+    notify('Não foi possível excluir a lista.')
   }
-
+}
   // Importa e salva os leads
   async function importRecords(records, listName) {
     if (!records.length) {
@@ -531,40 +566,51 @@ function DashboardContent() {
     notify('Script ativo atualizado.')
   }
 
-  function saveTemplate(template) {
+  async function saveTemplate(template) {
+  try {
+    let savedTemplate = template
+
+    if (userId) {
+      savedTemplate = await saveTemplateToDatabase(template, userId)
+    }
+
     updateDatabase((current) => {
       const index = current.messageTemplates.findIndex(
-        (item) => item.id === template.id
+        (item) => item.id === savedTemplate.id
       )
 
       const messageTemplates = [...current.messageTemplates]
 
       if (index >= 0) {
-        messageTemplates[index] = {
-          ...template,
-          updatedAt: new Date().toISOString()
-        }
+        messageTemplates[index] = savedTemplate
       } else {
-        messageTemplates.unshift({
-          ...template,
-          updatedAt: new Date().toISOString()
-        })
+        messageTemplates.unshift(savedTemplate)
       }
 
       return {
         ...current,
         messageTemplates,
-        activeTemplateId: current.activeTemplateId || template.id
+        activeTemplateId: current.activeTemplateId || savedTemplate.id
       }
     })
 
     setIsTemplateModalOpen(false)
     setEditingTemplate(null)
-    notify('Script salvo com sucesso.')
-  }
 
-  function deleteTemplate(template) {
-    if (!window.confirm(`Excluir o script “${template.name}”?`)) return
+    notify('Script salvo com sucesso.')
+  } catch (error) {
+    console.error('Erro ao salvar script:', error)
+    notify('Não foi possível salvar o script.')
+  }
+}
+ async function deleteTemplate(template) {
+  if (!window.confirm(`Excluir o script “${template.name}”?`)) return
+
+  try {
+    // Exclui do Supabase quando estiver logado
+    if (userId) {
+      await deleteTemplateFromDatabase(template.id, userId)
+    }
 
     updateDatabase((current) => {
       const messageTemplates = current.messageTemplates.filter(
@@ -584,8 +630,11 @@ function DashboardContent() {
     })
 
     notify('Script excluído.')
+  } catch (error) {
+    console.error('Erro ao excluir script:', error)
+    notify('Não foi possível excluir o script.')
   }
-
+}
   if (!ready || !db) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500">
