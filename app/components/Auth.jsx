@@ -15,19 +15,7 @@ export default function Auth({ mode, setMode, onBack }) {
 
   function notify(message) { setNotice(message); window.setTimeout(() => setNotice(''), 3800) }
 
-  function createDemoSession(user) {
-    setLoading(true)
-    window.setTimeout(() => {
-      try {
-        localStorage.setItem('prospecta_user', JSON.stringify({ ...user, createdAt: new Date().toISOString(), demo: true }))
-        window.location.href = '/dashboard'
-      } catch {
-        notify('Não foi possível salvar a sessão neste navegador.')
-        setLoading(false)
-      }
-    }, 850)
-  }
-
+  
  
 async function handleLogin(e) {
   e.preventDefault()
