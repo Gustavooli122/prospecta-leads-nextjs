@@ -266,18 +266,32 @@ function DashboardContent() {
   )
 }
 
-  function saveLeadNote(id, note) {
-    updateDatabase((current) => ({
-      ...current,
-      leads: current.leads.map((lead) =>
-        lead.id === id
-          ? { ...lead, note, updatedAt: new Date().toISOString() }
-          : lead
-      )
-    }))
+  async function saveLeadNote(id, note) {
+  const updatedAt = new Date().toISOString()
 
-    notify('Anotação salva.')
+  // Atualiza a anotação na tela
+  updateDatabase((current) => ({
+    ...current,
+    leads: current.leads.map((lead) =>
+      lead.id === id
+        ? { ...lead, note, updatedAt }
+        : lead
+    )
+  }))
+
+  // Se estiver logado, salva também no Supabase
+  if (userId) {
+    try {
+      await updateLead(id, { note })
+    } catch (error) {
+      console.error('Erro ao salvar anotação:', error)
+      notify('Não foi possível salvar a anotação no banco.')
+      return
+    }
   }
+
+  notify('Anotação salva.')
+}
 
   function switchWorkspace(id) {
     updateDatabase((current) => ({
