@@ -61,6 +61,7 @@ function DashboardContent() {
   const [isTemplateModalOpen, setIsTemplateModalOpen] = useState(false)
   const [toastState, setToastState] = useState(null)
   const [ready, setReady] = useState(false)
+  const [userName, setUserName] = useState('')
 
   const isGuest = searchParams.get('mode') === 'guest'
 
@@ -112,6 +113,12 @@ function DashboardContent() {
         }
 
         setUserId(user.id)
+        setUserName(
+  user.user_metadata?.full_name ||
+  user.user_metadata?.name ||
+  user.email ||
+  'Usuário'
+)
 
         // Busca as listas do usuário
         let workspaces = await getWorkspaces(user.id)
@@ -671,6 +678,8 @@ function DashboardContent() {
         workspaces={db.workspaces}
         onSwitchWorkspace={switchWorkspace}
         onDeleteWorkspace={deleteCurrentWorkspace}
+        isGuest={isGuest}
+        userName={userName}
       />
 
       <main className="min-h-screen min-w-0 flex-1">
