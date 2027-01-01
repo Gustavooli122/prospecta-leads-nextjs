@@ -143,8 +143,26 @@ export default function Auth({ mode, setMode, onBack }) {
         <Script src="https://accounts.google.com/gsi/client" onReady={iniciarGoogle} />
         <div ref={googleRef} className="flex min-h-[44px] w-full justify-center" />
       </div></div><p className="mx-auto w-full max-w-md text-center text-xs text-slate-400">© {new Date().getFullYear()} Fichilo</p></section>
-    <aside className="relative hidden overflow-hidden bg-slate-950 p-12 text-white lg:flex lg:flex-col lg:justify-between"><div className="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-indigo-600/30 blur-3xl"/><div className="absolute -bottom-40 -left-20 h-[460px] w-[460px] rounded-full bg-blue-600/20 blur-3xl"/><div className="relative z-10"><span className="rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-indigo-200">● Prospecção com mais clareza</span><h2 className="mt-8 max-w-lg text-4xl font-extrabold leading-tight">Seu processo comercial merece um lugar só dele.</h2><p className="mt-5 max-w-md text-sm leading-7 text-slate-300">Organize listas, personalize abordagens e acompanhe cada oportunidade com um fluxo simples.</p></div>
-      <div className="relative z-10 my-10 rounded-2xl border border-white/10 bg-white/[.07] p-5 shadow-2xl backdrop-blur"><div className="flex items-center justify-between"><span className="text-xs font-semibold text-slate-300">Seu funil de prospecção</span><span className="rounded-full bg-emerald-400/10 px-2 py-1 text-[10px] font-semibold text-emerald-300">Visão geral</span></div><div className="mt-5 grid grid-cols-3 gap-2"><div className="rounded-xl bg-white/5 p-3"><p className="text-[10px] text-slate-400">Novos</p><b className="mt-1 block text-2xl">32</b></div><div className="rounded-xl bg-white/5 p-3"><p className="text-[10px] text-slate-400">Contatados</p><b className="mt-1 block text-2xl">18</b></div><div className="rounded-xl bg-white/5 p-3"><p className="text-[10px] text-slate-400">Propostas</p><b className="mt-1 block text-2xl">06</b></div></div><div className="mt-4 space-y-3 text-xs text-slate-300"><p>● Importe e segmente suas listas <span className="float-right text-emerald-300">Pronto</span></p><p>● Registre cada abordagem <span className="float-right text-slate-400">Em andamento</span></p><p>● Acompanhe suas propostas <span className="float-right text-slate-400">Próximo passo</span></p></div></div>
-      <div className="relative z-10"><div className="text-amber-300">★★★★★</div><blockquote className="mt-3 max-w-lg text-base leading-7 text-slate-200">“Uma rotina de prospecção organizada ajuda a manter a consistência e não deixar boas conversas para trás.”</blockquote><p className="mt-4 text-xs text-slate-400">— Texto ilustrativo, não é depoimento de cliente.</p></div></aside>
+    <aside className="relative hidden overflow-hidden bg-slate-950 p-12 text-white lg:flex lg:flex-col lg:justify-center">
+  <div className="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-indigo-600/30 blur-3xl"/>
+  <div className="absolute -bottom-40 -left-20 h-[460px] w-[460px] rounded-full bg-blue-600/20 blur-3xl"/>
+  <div className="relative z-10 max-w-lg">
+    <h2 className="text-4xl font-extrabold leading-tight">Transforme listas de empresas em oportunidades comerciais.</h2>
+    <ol className="mt-10 space-y-6">
+      {[
+        ['Importe sua lista', 'Traga suas empresas em CSV, JSON ou XLSX(excel).'],
+        ['Filtre quem vale a pena', 'Separe por categoria, localização, avaliação e contatos disponíveis.'],
+        ['Faça a abordagem', 'Personalize seus scripts de abordagem e inicie a conversa pelo WhatsApp.'],
+        ['Acompanhe no funil', 'Mova cada oportunidade no Kanban(oportunidades salvas) e registre anotações.']
+      ].map(([titulo, texto], i) => (
+        <li key={titulo} className="flex gap-4">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold">{i + 1}</span>
+          <div><h3 className="font-semibold">{titulo}</h3><p className="mt-1 text-sm leading-6 text-slate-300">{texto}</p></div>
+        </li>
+      ))}
+    </ol>
+    <p className="mt-10 border-t border-white/10 pt-6 text-sm font-semibold text-indigo-200">Menos improviso, mais oportunidades.</p>
+  </div>
+</aside>
   </div>{notice && <div role="status" aria-live="polite" className="fixed bottom-5 left-1/2 z-[100] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 shadow-2xl">{notice}</div>}</div>
 }
