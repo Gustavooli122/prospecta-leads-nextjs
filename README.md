@@ -1,8 +1,8 @@
-# Prospecta 🚀
+# Fichilo 🚀
 
 **Transforme listas de empresas em oportunidades comerciais.**
 
-O Prospecta é uma plataforma de prospecção ativa criada para ajudar freelancers, profissionais autônomos e pequenos negócios a encontrar, organizar e acompanhar potenciais clientes.
+O Fichilo é uma plataforma de prospecção ativa criada para ajudar freelancers, profissionais autônomos e pequenos negócios a encontrar, organizar e acompanhar potenciais clientes.
 
 A proposta é simplificar a rotina comercial, reunindo informações de empresas, ferramentas de organização e recursos de abordagem em um único ambiente.
 
