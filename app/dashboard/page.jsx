@@ -659,7 +659,7 @@ function DashboardContent() {
   if (!ready || !db) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500">
-        Carregando painel do Lidaro...
+        Carregando painel do Fichilo...
       </div>
     )
   }
@@ -695,7 +695,7 @@ function DashboardContent() {
 
             <div className="min-w-0">
               <div className="mb-0.5 flex items-center gap-2 text-[10px] font-medium text-slate-400">
-                <span>Lidaro</span>
+                <span>Fichilo</span>
                 <ChevronRight size={12} />
                 <span>{activeMeta.breadcrumb}</span>
               </div>

@@ -66,7 +66,7 @@ export default function Sidebar({
 
           <div className="brand-copy min-w-0">
             <div className="text-[17px] font-extrabold leading-tight tracking-tight text-slate-900">
-              Lidaro
+              Fichilo
             </div>
             <div className="text-[10px] font-medium tracking-wide text-slate-400">
               PAINEL DE PROSPECÇÃO
@@ -227,7 +227,7 @@ export default function Sidebar({
 
             <div className="sidebar-footer-copy min-w-0">
               <div className="text-[11px] font-semibold text-slate-700">
-                {userName || (isGuest ? 'Visitante' : 'Meu Lidaro')}
+                {userName || (isGuest ? 'Visitante' : 'Meu Fichilo')}
               </div>
 
               <div className="text-[10px] text-slate-400">
