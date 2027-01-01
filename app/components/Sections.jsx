@@ -10,14 +10,14 @@ const faqs = [
   
   [
     'Preciso saber mexer em CRM para usar?',
-    'Não. O Prospecta foi criado justamente para substituir planilhas bagunçadas sem a complexidade de um CRM tradicional. Você importa sua lista, filtra os melhores leads e gera a mensagem para o WhatsApp em poucos cliques.',
+    'Não. O Fichilo foi criado justamente para substituir planilhas bagunçadas sem a complexidade de um CRM tradicional. Você importa sua lista, filtra os melhores leads e gera a mensagem para o WhatsApp em poucos cliques.',
   ],
   [
     'Funciona no celular?',
     'Sim. A interface é responsiva e funciona diretamente no navegador de celulares, tablets e computadores — ideal para continuar suas abordagens no WhatsApp de onde estiver.',
   ],
   [
-    'O Prospecta é realmente gratuito?',
+    'O Fichilo é realmente gratuito?',
     'Sim. Durante esta fase de acesso antecipado, todos os recursos estão liberados gratuitamente e sem necessidade de cartão de crédito para você testar na sua rotina.',
   ],
   [

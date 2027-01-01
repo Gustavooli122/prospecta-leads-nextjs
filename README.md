@@ -23,9 +23,9 @@ A proposta é simplificar a rotina comercial, reunindo informações de empresas
 
 Encontrar potenciais clientes é apenas o primeiro passo. O verdadeiro desafio está em organizar as informações, realizar abordagens e acompanhar cada oportunidade sem perder o controle do processo.
 
-O Prospecta busca resolver esse problema oferecendo um ambiente centralizado, intuitivo e prático para tornar a prospecção mais organizada e eficiente.
+O Fichilo busca resolver esse problema oferecendo um ambiente centralizado, intuitivo e prático para tornar a prospecção mais organizada e eficiente.
 
-## 👥 Para quem é o Prospecta?
+## 👥 Para quem é o Fichilo?
 
 - Freelancers que buscam novos clientes.
 - Profissionais autônomos que trabalham com vendas e serviços.
@@ -35,10 +35,10 @@ O Prospecta busca resolver esse problema oferecendo um ambiente centralizado, in
 
 ## 🚧 Status
 
-O Prospecta está em desenvolvimento, com foco na construção e validação de seu MVP.
+O Fichilo está em desenvolvimento, com foco na construção e validação de seu MVP.
 
 Novas funcionalidades e melhorias serão incorporadas ao longo da evolução do projeto.
 
 ---
 
-**Prospecta — Menos improviso, mais oportunidades.**
+**Fichilo — Menos improviso, mais oportunidades.**

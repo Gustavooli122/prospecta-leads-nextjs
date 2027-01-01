@@ -1,6 +1,6 @@
-# Prospecta — projeto Next.js integrado
+# Fichilo — projeto Next.js integrado
 
-Este pacote reúne a landing page e o painel interno do Prospecta no mesmo projeto Next.js, usando JavaScript, React, Tailwind CSS 4 e Lucide React.
+Este pacote reúne a landing page e o painel interno do Fichilo no mesmo projeto Next.js, usando JavaScript, React, Tailwind CSS 4 e Lucide React.
 
 ## Rotas
 

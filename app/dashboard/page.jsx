@@ -566,7 +566,7 @@ function DashboardContent() {
 
     const link = document.createElement('a')
     link.href = blobUrl
-    link.download = `prospecta-${(workspace?.name || 'leads').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`
+    link.download = `fichilo-${(workspace?.name || 'leads').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`
 
     document.body.appendChild(link)
     link.click()

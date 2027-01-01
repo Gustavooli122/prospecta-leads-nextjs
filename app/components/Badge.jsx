@@ -1,18 +1,3 @@
-import {
-  Target, Layers, ChevronsUpDown, LayoutDashboard, Columns3, MessageSquareText,
-  FileUp, Database, PanelLeftClose, Menu, ChevronRight, Plus,
-  Users, Zap, Send, Trophy, Search, RotateCcw, Download, ChevronLeft,
-  ChevronRight as ChevronRightIcon, MapPin, MessageCircle, ExternalLink,
-  X, Pencil, Trash2, Save, UploadCloud, FileJson, Sparkles, Braces,
-  ShieldCheck, WandSparkles, Globe, Image as ImageIcon, BadgeCheck,
-  Phone, FilterX, Check, AlertCircle, Building2,
-} from 'lucide-react'
-import {
-  STATUS, EXAMPLE_LEADS, uid, formatNumber, formatDate, isBrazilianMobile,
-  whatsappUrl, safeHttpUrl, getDiagnostics, normalizeLead, extractLeadArray,
-  getLocationText, interpolateTemplate, normalizeOpeningHours,
-  makeInitialDatabase, normalizeDatabase,
-} from '../lib/prospecta'
 
 
 export default function Badge({ children, tone = 'slate' }) {

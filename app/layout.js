@@ -4,7 +4,7 @@ import "./globals.css";
 
 
 export const metadata = {
-  title: "Prospecta Leads",
+  title: "Fichilo Leads",
   description: "Ferramenta de leads",
 };
 
